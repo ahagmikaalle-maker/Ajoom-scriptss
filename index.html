@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script Forge</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 14px 40px; font-family: system-ui, sans-serif; background: #0d0f12; color: #f8fafc; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #222730; }
+    .cart-badge { background: #171b22; border: 1px solid #2c3340; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #f8fafc; cursor: pointer; }
+    h1 { text-align: center; font-size: 22px; margin: 6px 0 10px; color: #ffffff; }
+    .notice { text-align: center; font-size: 13px; color: #e2e8f0; background: #151921; border: 1px solid #242b38; border-radius: 10px; padding: 10px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card { background: #141820; border: 1px solid #232936; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.thumb { width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; background: #0b0e14; border: 1px solid #202633; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-weight: 800; font-size: 15px; color: #f8fafc; text-align: center; padding: 10px; margin-bottom: 10px; }
+    .icon { font-size: 26px; }
+    .name { font-size: 14px; font-weight: 700; margin: 0 0 8px; color: #f8fafc; line-height: 1.5; }
+    .price { font-size: 15px; font-weight: 800; margin: 0 0 10px; color: #38bdf8; }
+    .btn { width: 100%; padding: 9px; border-radius: 9px; border: 1px solid #323b4d; background: #1b202b; color: #f8fafc; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .buy-btn { width: 100%; padding: 9px; border-radius: 9px; border: 1px solid #0284c7; background: #0369a1; color: #ffffff; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 6px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal { background: #141820; border: 1px solid #2c3340; border-radius: 14px; width: 100%; max-width: 420px; padding: 16px; }
+    .item-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #222730; }
+    .copy-box { background: #0b0e14; border: 1px solid #273041; border-radius: 9px; padding: 10px; margin: 10px 0; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+    .pay-box { margin-top: 22px; background: #141820; border: 1px solid #232936; border-radius: 14px; padding: 14px; }
+    .pay-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .pay-option { background: #0e1218; border: 1px solid #273041; border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 700; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <strong>SCRIPT FORGE</strong>
+      <button type="button" class="cart-badge" onclick="toggleCart(true)">السلة: <span id="cartCount">0</span></button>
+    </div>
+    <h1>SCRIPT FORGE STORE</h1>
+    <div class="notice">جميع الروابط والملفات هنا سليمة ومباشرة ولا يوجد أي رابط ملغم.</div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="thumb"><span class="icon">🔐</span><span>PassAuditTool</span></div>
+          <p class="name">PassAuditTool — فحص كلمات المرور والتجزئات</p>
+          <p class="price">$25.00</p>
+        </div>
+        <div>
+          <button type="button" class="btn" onclick="addItem('PassAuditTool', 25)">أضف للسلة</button>
+          <button type="button" class="buy-btn" onclick="openPay('PassAuditTool', 25)">شراء عبر PayPal</button>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="thumb"><span class="icon">📡</span><span>BotPulse Monitor</span></div>
+          <p class="name">BotPulse Monitor — تشغيل تلقائي macOS</p>
+          <p class="price">$3.00</p>
+        </div>
+        <div>
+          <button type="button" class="btn" onclick="addItem('BotPulse Monitor', 3)">أضف للسلة</button>
+          <button type="button" class="buy-btn" onclick="openPay('BotPulse Monitor', 3)">شراء عبر PayPal</button>
+        </div>
+      </div>
+<div class="card">
+        <div>
+          <div class="thumb"><span class="icon">🛡️</span><span>DFIR Collector</span></div>
+          <p class="name">أداة جمع سجلات وأدلة الفحص macOS</p>
+          <p class="price">$8.00</p>
+        </div>
+        <div>
+          <button type="button" class="btn" onclick="addItem('DFIR Collector', 8)">أضف للسلة</button>
+          <button type="button" class="buy-btn" onclick="openPay('DFIR Collector', 8)">شراء عبر PayPal</button>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="thumb"><span class="icon">⚙️</span><span>System &amp; Cache</span></div>
+          <p class="name">حزمة مراقبة النظام وتنظيف الكاش</p>
+          <p class="price">$7.50</p>
+        </div>
+        <div>
+          <button type="button" class="btn" onclick="addItem('System & Cache', 7.5)">أضف للسلة</button>
+          <button type="button" class="buy-btn" onclick="openPay('System & Cache', 7.5)">شراء عبر PayPal</button>
+        </div>
+      </div>
+    </div>
+    <div class="pay-box">
+      <strong>طرق الدفع المتوفرة</strong>
+      <div class="pay-list">
+        <div class="pay-option">• PayPal (تحويل مباشر)</div>
+        <div class="pay-option">• Visa / Mastercard</div>
+        <div class="pay-option">• تسليم فوري بعد الإيصال</div>
+        <div class="pay-option">• دعم مباشر 24/7</div>
+      </div>
+    </div>
+  </div>
+<div id="cartModal" class="modal-bg">
+    <div class="modal">
+      <strong>سلة المشتريات</strong>
+      <div id="cartItems" style="margin:12px 0;">السلة فارغة.</div>
+      <div style="font-weight:800;margin-bottom:10px;">المجموع: $<span id="cartTotal">0.00</span></div>
+      <button type="button" class="buy-btn" onclick="payCart()">إتمام الدفع عبر PayPal</button>
+      <button type="button" class="btn" onclick="clearCart()">تفريغ السلة</button>
+      <button type="button" class="btn" onclick="toggleCart(false)">إغلاق</button>
+    </div>
+  </div>
+  <div id="payModal" class="modal-bg">
+    <div class="modal">
+      <strong id="payTitle">الدفع عبر PayPal</strong>
+      <p style="font-size:13px;color:#cbd5e1;margin:8px 0;">المبلغ المطلوب: <strong id="payAmount" style="color:#38bdf8;">$0.00</strong></p>
+      <div class="copy-box">
+        <span dir="ltr">abdalluah25@yahoo.com</span>
+        <button type="button" onclick="copyText('abdalluah25@yahoo.com')" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:6px;padding:4px 8px;cursor:pointer;">نسخ</button>
+      </div>
+      <a href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:9px;border-radius:9px;background:#0369a1;color:#fff;font-weight:700;font-size:13px;margin-top:8px;">فتح PayPal للتحويل</a>
+      <button type="button" class="btn" onclick="closePay()">إغلاق</button>
+    </div>
+  </div>
+<script>
+    let items = [];
+    function addItem(name, price) { items.push({ name, price }); renderCart(); }
+    function clearCart() { items = []; renderCart(); }
+    function toggleCart(show) { document.getElementById("cartModal").style.display = show ? "flex" : "none"; }
+    function renderCart() {
+      document.getElementById("cartCount").textContent = items.length;
+      const box = document.getElementById("cartItems");
+      if (!items.length) { box.textContent = "السلة فارغة."; document.getElementById("cartTotal").textContent = "0.00"; return; }
+      let total = 0;
+      box.innerHTML = items.map(i => { total += i.price; return `<div class="item-row"><span>${i.name}</span><span>$${i.price.toFixed(2)}</span></div>`; }).join("");
+      document.getElementById("cartTotal").textContent = total.toFixed(2);
+    }
+    function openPay(name, price) {
+      document.getElementById("payTitle").textContent = "شراء: " + name;
+      document.getElementById("payAmount").textContent = "$" + price.toFixed(2);
+      document.getElementById("payModal").style.display = "flex";
+    }
+    function payCart() {
+      if (!items.length) return;
+      const total = items.reduce((s, i) => s + i.price, 0);
+      toggleCart(false);
+      openPay("سلة المشتريات (" + items.length + " منتجات)", total);
+    }
+    function closePay() { document.getElementById("payModal").style.display = "none"; }
+    function copyText(txt) { navigator.clipboard.writeText(txt); alert("تم نسخ الإيميل: " + txt); }
+  </script>
+</body>
+</html>
