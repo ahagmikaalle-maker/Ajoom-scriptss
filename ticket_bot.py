@@ -44,7 +44,8 @@ async def on_ready():
     print(f"Bot logged in as {bot.user}")
 
 if not TOKEN:
-    raise ValueError("TOKEN is missing")
+    
+raise ValueError("TOKEN is missing")
 
 time.sleep(15)
 bot.run(TOKEN)
