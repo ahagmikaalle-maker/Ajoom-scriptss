@@ -42,9 +42,9 @@ async def send_panel(ctx):
 async def on_ready():
     bot.add_view(TicketPanelView())
     print(f"Bot logged in as {bot.user}")
-    if not TOKEN:
+
+if not TOKEN:
     raise ValueError("TOKEN is missing")
 
 time.sleep(15)
 bot.run(TOKEN)
-    
