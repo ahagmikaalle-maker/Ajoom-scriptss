@@ -51,7 +51,7 @@ async def send_panel(ctx):
         color=discord.Color.blue(),
     )
     await ctx.send(embed=embed, view=TicketPanelView())
-    @bot.event
+@bot.event
 async def on_ready():
     bot.add_view(TicketPanelView())
     print(f"Bot logged in as {bot.user}")
